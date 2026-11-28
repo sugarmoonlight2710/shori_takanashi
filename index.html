@@ -319,6 +319,60 @@
   user-select: auto;
 }
 
+/* ใส่คลาสนี้ให้รูปภาพที่ต้องการให้กดขยายได้ */
+.wiki-zoomable {
+  cursor: zoom-in;
+  transition: opacity 0.2s ease;
+}
+
+.wiki-zoomable:hover {
+  opacity: 0.85;
+}
+
+/* พื้นหลังสีดำโปร่งแสงเวลาเด้งรูปใหญ่ */
+.wiki-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* แสดงกล่องเมื่อมีคลาส is-open */
+.wiki-lightbox.is-open {
+  display: flex;
+}
+
+/* รูปภาพขนาดใหญ่ตรงกลางหน้าจอ */
+.wiki-lightbox-img {
+  max-width: 90%;
+  max-height: 90vh;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+  object-fit: contain;
+}
+
+/* ปุ่มกากบาท (×) มุมขวาบน */
+.wiki-lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  color: #ffffff;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wiki-lightbox-close:hover {
+  color: #008487;
+}
+
 	</style>
 </head>
 <body>
@@ -344,7 +398,7 @@
 
 <aside class="wiki-infobox">
   <div class="wiki-infobox-title">Shori Takanashi</div>
-  <img class="wiki-infobox-img" src="https://i.ibb.co/kVXtvsHt/Shori-Icon.png" alt="Shori Takanashi">
+  <img class="wiki-infobox-img wiki-zoomable" src="https://i.ibb.co/kVXtvsHt/Shori-Icon.png" alt="Shori Takanashi">
 
   <table class="wiki-infobox-table">
     <tr>
@@ -824,9 +878,48 @@
 </ul>
 
   
-  
-  
+
     </div>
+	
+	<!-- 2. กล่องเด้งแสดงรูปใหญ่ (วางชุดนี้ไว้ล่างสุดของหน้าเว็บ ก่อนปิดแท็ก </body> แค่ชุดเดียว) -->
+<div class="wiki-lightbox" id="wikiLightbox">
+  <span class="wiki-lightbox-close" id="wikiLightboxClose">&times;</span>
+  <img class="wiki-lightbox-img" id="wikiLightboxImg" src="" alt="">
+</div>
+
+<script>
+  const lightbox = document.getElementById('wikiLightbox');
+  const lightboxImg = document.getElementById('wikiLightboxImg');
+  const lightboxClose = document.getElementById('wikiLightboxClose');
+
+  // กดที่รูปเล็กเพื่อเปิดรูปใหญ่
+  document.querySelectorAll('.wiki-zoomable').forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.classList.add('is-open');
+    });
+  });
+
+  // กดปุ่มกากบาท (×) เพื่อปิด
+  lightboxClose.addEventListener('click', () => {
+    lightbox.classList.remove('is-open');
+  });
+
+  // กดพื้นที่พื้นหลังสีดำรอบๆ รูปเพื่อปิด
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) {
+      lightbox.classList.remove('is-open');
+    }
+  });
+
+  // กดปุ่ม Esc บนคีย์บอร์ดเพื่อปิด
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      lightbox.classList.remove('is-open');
+    }
+  });
+</script>
+
 </body>
 </html>
 
