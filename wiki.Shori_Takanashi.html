@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Shori Takanashi | Blue Lock OC Wiki</title>
+	<link rel="icon" type="image/png" href="https://i.ibb.co/wZLqvMjk/Titelloses-102.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+	<style>
+	body{ background-color: #00477C;
+		font-family: 'Rubik', 'Noto Sans Thai'}
+	
+	a,
+	a:link,
+	a:visited,
+	a:hover,
+	a:active {
+	color: #008487;
+	text-decoration: none;
+	}
+
+
+	.wiki-container {
+    background-color: #ffffff; /* กรอบเนื้อหาสีขาว */
+    color: #1a1a1a;            /* ตัวหนังสือในกรอบสีขาวให้อ่านชัด */
+    max-width: 1080px;
+    margin: 30px auto;
+    padding: 30px 40px;
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    min-height: 80vh;
+	}
+	
+	.wiki-tabs {
+    display: flex;
+	justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+	}
+
+	.wiki-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0px;
+    border: 2px solid #00315B;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+    cursor: pointer;
+	}
+
+	.wiki-tab-btn:hover {
+    opacity: 0.85;
+	}
+
+	/* ช่องแรก: Overview ถมสี #00315B ตัวอักษรสีขาว */
+	.wiki-tab-btn.is-active {
+    background-color: #00315B;
+    color: #ffffff;
+	}
+
+	/* ช่องที่ 2-4: ขอบสี #00315B ตัวอักษรสี #008487 */
+	.wiki-tab-btn:not(.is-active) {
+    background-color: transparent;
+    color: #008487;
+	}
+	
+	.wiki-quote-box {
+  border: 4px solid #00315B;
+  padding: 12px 18px;
+  margin: 18px 0;
+  text-align: center;
+	}
+
+	.wiki-quote-text {
+  font-size: 20px;
+  margin: 0 0 4px 0;
+	}
+
+	.wiki-quote-author {
+  font-size: 16px;
+  margin: 0;
+  text-align: right;
+	}
+	
+	.wiki-infobox {
+  float: right;
+  width: 340px;
+  margin: 0 0 18px 24px;
+  border: 2px solid #00315B;
+  background-color: #000000; /* พื้นหลังสีดำสนิท */
+  color: #ffffff;            /* ตัวอักษรสีขาวทั้งหมด */
+  font-size: 14px;
+}
+
+/* หัวข้อหลักด้านบนสุดของ Infobox */
+.wiki-infobox-title {
+  background-color: #00315B;
+  color: #ffffff;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  padding: 10px;
+  border-bottom: 2px solid #000000; /* เส้นแบ่งใต้ชื่อตัวละคร */
+}
+
+.wiki-infobox-img {
+  width: 100%;
+  display: block;
+  max-height: 360px;
+  object-fit: cover;
+  border-bottom: 2px solid #00315B;
+}
+
+/* แถบหมวดหมู่ เช่น Biological Information, Professional Information */
+.wiki-infobox-section {
+  background-color: #00315B;
+  color: #ffffff;
+  text-align: center;
+  font-weight: 700;
+  padding: 7px 10px;
+  font-size: 20px;
+  letter-spacing: 0.3px;
+  border-top: 2px solid #000000;    /* เส้นแบ่งด้านบนหัวข้อหมวด */
+  border-bottom: 2px solid #000000; /* เส้นแบ่งด้านล่างหัวข้อหมวด */
+}
+
+.wiki-infobox-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.wiki-infobox-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #2b2b2b; /* เส้นแบ่งระหว่างแถวข้อมูล */
+  vertical-align: top;
+  color: #ffffff;
+}
+
+.wiki-infobox-table tr:last-child td {
+  border-bottom: none;
+}
+
+.wiki-infobox-table td:first-child {
+  font-weight: 700;
+  width: 38%;
+  color: #ffffff;
+  border-right: 1px solid #2b2b2b; /* เส้นแบ่งคอลัมน์ซ้าย-ขวา */
+}
+
+/* เอาจุด • ออกจากทุกรายการในตาราง */
+.wiki-infobox-table ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wiki-infobox-table li {
+  margin-bottom: 3px;
+}
+
+.wiki-infobox-table li:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .wiki-infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 18px 0;
+  }
+}
+
+.wiki-toc {
+  display: inline-block;
+  border: 1px solid #c5d1d9;
+  border-radius: 3px;
+  margin: 16px 0 20px 0;
+  min-width: 240px;
+}
+
+.wiki-toc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #c5d1d9;
+}
+
+.wiki-toc-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.wiki-toc-pentagon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.wiki-toc-toggle {
+  font-size: 13px;
+  color: #008487;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wiki-toc-toggle:hover {
+  text-decoration: underline;
+}
+
+.wiki-toc ol {
+  margin: 0;
+  padding: 10px 18px 12px 34px;
+}
+
+.wiki-toc li {
+  margin: 5px 0;
+  color: #333333;
+}
+
+.wiki-toc.is-collapsed .wiki-toc-header {
+  border-bottom: none;
+}
+
+.wiki-toc.is-collapsed ol {
+  display: none;
+}
+
+.wiki-h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;                    /* ระยะห่างระหว่างรูปไอคอนกับตัวหนังสือ */
+  padding-bottom: 8px;         /* ระยะห่างระหว่างข้อความกับเส้นคั่นด้านล่าง */
+  margin-top: 28px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #c5d1d9; /* เส้นคั่นด้านล่างหัวข้อ */
+  font-size: 24px;
+  font-weight: 700;
+  }
+
+.wiki-h2-icon {
+  width: 30px;                 /* ปรับขนาดรูปไอคอนหน้า h2 ได้ตามต้องการ */
+  height: 30px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.wiki-etymology-list {
+  margin: 12px 0 20px 20px;
+  padding-left: 16px;
+  line-height: 1.7;
+}
+
+.wiki-etymology-list ul {
+  margin-top: 4px;
+  margin-bottom: 6px;
+  padding-left: 20px;
+  list-style-type: circle; /* จุดวงกลมโปร่งสำหรับลำดับชั้นย่อย */
+}
+
+.wiki-etymology-list li {
+  margin-bottom: 6px;
+}
+
+  br.small-gap {
+    display: block;
+    content: "";
+    margin-top: 12px;
+  }
+
+/* กล่องเนื้อหาแบบมีแถบเลื่อน */
+.wiki-scroll-box {
+  max-height: 260px;          /* กำหนดความสูงสูงสุดของกล่อง (ปรับเลขได้ตามใจชอบ) */
+  overflow-y: auto;           /* แสดงแถบเลื่อนแนวตั้งอัตโนมัติเมื่อเนื้อหายาวเกินกล่อง */
+  border: 1px solid #c5d1d9;  /* เส้นขอบกรอบสี่เหลี่ยมบางๆ */
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  line-height: 1.65;
+  border-radius: 2px;
+}
+
+.wiki-scroll-box p {
+  margin: 0 0 14px 0;
+}
+
+.wiki-scroll-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* รูปภาพเล็กในกล่องเนื้อหา (เพิ่ม cursor: zoom-in ให้รู้ว่ากดขยายได้) */
+.wiki-scroll-img {
+  float: right;
+  width: 140px;
+  margin: 4px 0 10px 16px;
+  border: 1px solid #c5d1d9;
+  cursor: zoom-in;
+  transition: opacity 0.2s;
+}
+
+.wiki-scroll-img:hover {
+  opacity: 0.85;
+}
+
+/* พื้นหลังสีดำโปร่งแสงเวลาเด้งรูปใหญ่ */
+.wiki-lightbox {
+  display: none;              /* ซ่อนไว้ก่อนจนกว่าจะคลิกรูป */
+  position: fixed;
+  z-index: 9999;              /* อยู่บนสุดทับทุกอย่างบนหน้าเว็บ */
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.wiki-lightbox.is-open {
+  display: flex;              /* แสดงเมื่อคลิกรูป */
+}
+
+/* รูปภาพขนาดใหญ่ตรงกลางจอ */
+.wiki-lightbox-content {
+  max-width: 90%;
+  max-height: 90vh;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  object-fit: contain;
+}
+
+/* ปุ่มกากบาท (×) มุมขวาบน */
+.wiki-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: #ffffff;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wiki-lightbox-close:hover {
+  color: #008487;
+}
+
+.wiki-spoiler {
+  filter: blur(5px);               /* ความเบลอเริ่มต้น (ปรับเลข px ได้ตามชอบ) */
+  cursor: pointer;
+  user-select: none;
+  transition: filter 0.25s ease;  /* ให้ค่อยๆ ชัดขึ้นแบบนุ่มนวล */
+}
+
+/* ชัดขึ้นเมื่อเอาเมาส์ไปแตะ หรือโฟกัสด้วยแป้นพิมพ์ */
+.wiki-spoiler:hover,
+.wiki-spoiler:focus {
+  filter: blur(0);
+  user-select: auto;
+}
+
+/* ชัดขึ้นถาวรเมื่อกดคลิกสลับสถานะ (เหมาะกับมือถือหรือคนที่อยากกดให้อ่านค้างไว้) */
+.wiki-spoiler.is-revealed {
+  filter: blur(0);
+  user-select: auto;
+}
+
+	</style>
+</head>
+<body>
+<div style="display: flex; align-items: center; gap: 15px;">
+  <img src="https://i.ibb.co/RpP8mKPL/yume-wiki.png" alt="yume wiki logo" height="65">
+  <h1 style="color: white; margin: 0;">Blue Lock Wiki</h1>
+</div>
+
+<div class="wiki-container">
+        <p><b>in:</b> <a href="https://bluelock.fandom.com/wiki/Category:Characters">Characters</a>, <a href="https://bluelock.fandom.com/wiki/Category:Female">Female</a></p>
+		<p style="font-size: 32px; margin: 10px 0;">Shori Takanashi</p>
+		<div class="wiki-tabs">
+    <a href="#" class="wiki-tab-btn is-active">Overview</a>
+    <a href="#" class="wiki-tab-btn">Synopsis</a>
+    <a href="#" class="wiki-tab-btn">Relationships</a>
+    <a href="#" class="wiki-tab-btn">Image Gallery</a>
+</div>
+
+<div class="wiki-quote-box">
+  <p class="wiki-quote-text">"ไม่ว่าผลลัพธ์จะเป็นยังไงก็ห้ามก้มหน้าไหล่ตกเชียวนะคะ ท่าทางแบบนั้นมันไม่เหมาะกับคนที่จะเป็นที่หนึ่งหรอกนะ"</p>
+  <p class="wiki-quote-author">— Shori Takanashi to <a href="https://bluelock.fandom.com/wiki/Yoichi_Isagi">Yoichi Isagi</a></p>
+</div>
+
+<aside class="wiki-infobox">
+  <div class="wiki-infobox-title">Shori Takanashi</div>
+  <img class="wiki-infobox-img" src="https://i.ibb.co/kVXtvsHt/Shori-Icon.png" alt="Shori Takanashi">
+
+  <table class="wiki-infobox-table">
+    <tr>
+      <td>Japanese</td>
+      <td>小鳥遊 勝利</td>
+    </tr>
+    <tr>
+      <td>Rōmaji</td>
+      <td><i>Takanashi Shōri</i></td>
+    </tr>
+    <tr>
+      <td>Alias(es)</td>
+      <td>
+        <ul>
+          <li>เทพีแห่งชัยชนะ (Goddess of Victory)</li>
+          <li>แม่นกน้อย (Birdie)</li>
+          <li>คุณนางฟ้า (Angel)</li>
+          <li>เอเลี่ยน (Alien)</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <div class="wiki-infobox-section">Biological Information</div>
+  <table class="wiki-infobox-table">
+    <tr>
+      <td>Gender</td>
+      <td>หญิง</td>
+    </tr>
+    <tr>
+      <td>Age</td>
+      <td>
+        16 (<a href="https://bluelock.fandom.com/wiki/Chapter_1">Chapter 1</a>-<a href="https://bluelock.fandom.com/wiki/Chapter_209">Chapter 209</a>)<br>
+        17 (<a href="https://bluelock.fandom.com/wiki/Chapter_209">Chapter 209</a>-present)
+      </td>
+    </tr>
+    <tr>
+      <td>Birthday</td>
+      <td>6 เมษายน</td>
+    </tr>
+    <tr>
+      <td>Height</td>
+      <td>160cm (5‘3“)</td>
+    </tr>
+    <tr>
+      <td>Blood Type</td>
+      <td>O negative</td>
+    </tr>
+    <tr>
+      <td>Hair Color</td>
+      <td>สีม่วงอมเทาเข้ม (Dark Grayish Purple)</td>
+    </tr>
+    <tr>
+      <td>Eye Color</td>
+      <td>สีชมพูเบอร์รี่ (Berry Pink)</td>
+    </tr>
+    <tr>
+      <td>Dominant Foot</td>
+      <td>ทั้งสองข้าง</td>
+    </tr>
+    <tr>
+      <td>Relatives</td>
+      <td>
+        <ul>
+          ซีกฟริด กรูเบอร์ (คุณปู่)</br>
+          ทาคานาชิ อายูมิ (คุณย่า)</br>
+          ทาคานาชิ คาซุอิ (บิดา)</br>
+          ทาคานาชิ โนโซมิ (มารดา)</br>
+          <a href="https://bluelock.fandom.com/wiki/Reo_Mikage">มิคาเงะ เรโอะ</a> (ญาติห่าง ๆ)</br>
+        </ul>
+      </td>
+    </tr>
+  </table>
+
+  <div class="wiki-infobox-section">Professional Information</div>
+  <table class="wiki-infobox-table">
+    <tr>
+      <td>Occupation</td>
+      <td>
+        <ul>
+          <li>นักเรียน</li>
+          <li>เด็กฝึกหัดในบริษัทค่ายบันเทิง</li>
+          <li>นักฟุตบอลเยาวชน (อดีต)</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>Affiliation</td>
+      <td>Sparkstellar Entertainment</td>
+    </tr>
+    <tr>
+      <td>Former affiliation</td>
+      <td><a href="https://bluelock.fandom.com/wiki/Japan_Football_Union">Japan Football Association (JFA)</a></td>
+    </tr>
+    <tr>
+      <td>Former team(s)</td>
+      <td>
+        <ul>
+          <li><a href="https://bluelock.fandom.com/wiki/Bastard_M%C3%BCnchen">Bastard München</a></li>
+          <li>Tokyo Viridian Bella</li>
+          <li><a href="https://bluelock.fandom.com/wiki/Japan_U-20">Japan U-20</a></li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td>Former position</td>
+      <td>Right Winger</td>
+    </tr>
+  </table>
+
+  <div class="wiki-infobox-section">Portrayal</div>
+  <table class="wiki-infobox-table">
+    <tr>
+      <td>Claimed Japanese Voice</td>
+      <td>Reina Ueda
+	  <br>
+	  <iframe 
+        src="https://archive.org/embed/reze-clips-for-editing-clean-voice" 
+        width="100%" 
+        height="30" 
+        frameborder="0"  
+        webkitallowfullscreen="true" 
+        mozallowfullscreen="true" 
+        allowfullscreen>
+      </iframe>
+	  </td>
+    </tr>
+    <tr>
+      <td>Claimed English Voice</td>
+      <td>Alexis Tipton</td>
+    </tr>
+  </table>
+</aside>
+
+
+	<p><b>ทาคานาชิ โชริ</b> (<ruby>小鳥遊<rt>たかなし</rt></ruby> <ruby>勝<rt>しょう</rt></ruby><ruby>利<rt>り</rt></ruby> <i>Takanashi Shori</i>) เป็นแฟนสาวของ<a href="https://bluelock.fandom.com/wiki/Yoichi_Isagi">อิซางิ โยอิจิ</a> และคบหากันมาก่อน<a href="https://bluelock.fandom.com/wiki/Blue_Lock_Project">โปรเจกต์บลูล็อก</a>จะเริ่มต้นขึ้น</p>
+	<p>โชริเป็นนักเรียนมัธยมปลายปีที่หนึ่งจากโรงเรียนเอกชนหญิงล้วนอาเคโดะในจังหวัดไซตามะ <span class="wiki-spoiler" tabindex="0">เธอเป็นอดีตนักฟุตบอลเยาวชนทีมชาติญี่ปุ่นในตำแหน่งปีกขวาที่พาทีมคว้าอันดับ 3 
+	ของการแข่งขัน PIFA U-20 Women's World Cup ก่อนที่ปัจจุบันเธอจะประกาศอำลาทีมชาติและฟุตบอลอาชีพ แล้วจึงผันตัวมาทุ่มเทให้กับงานในวงการบันเทิงตามรอยคุณแม่แทน </span></p> 
+
+
+<nav class="wiki-toc" id="wikiToc">
+  <div class="wiki-toc-header">
+    <div class="wiki-toc-left">
+      <img class="wiki-toc-pentagon" src="https://i.ibb.co/wZLqvMjk/Titelloses-102.png" alt="">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="#333333" aria-hidden="true">
+        <circle cx="2" cy="4" r="1.3"/><rect x="5" y="3" width="9" height="2"/>
+        <circle cx="2" cy="8" r="1.3"/><rect x="5" y="7" width="9" height="2"/>
+        <circle cx="2" cy="12" r="1.3"/><rect x="5" y="11" width="9" height="2"/>
+      </svg>
+      <span>Contents</span>
+    </div>
+
+    <span class="wiki-toc-toggle" id="tocToggleBtn">[hide]</span>
+  </div>
+
+  <ol>
+    <li><a href="#Appearance">Appearance</a></li>
+    <li><a href="#Personality">Personality</a></li>     
+    <li><a href="#Etymology">Etymology</a></li>
+    <li><a href="#Quotes">Quotes</a></li>
+    <li><a href="#Trivia">Trivia</a></li>
+  </ol>
+</nav>
+
+<script>
+  const tocBox = document.getElementById('wikiToc');
+  const tocBtn = document.getElementById('tocToggleBtn');
+
+  tocBtn.addEventListener('click', () => {
+    tocBox.classList.toggle('is-collapsed');
+    tocBtn.textContent = tocBox.classList.contains('is-collapsed') ? '[show]' : '[hide]';
+  });
+</script>
+
+<h2 class="wiki-h2" id="Appearance">
+  <img class="wiki-h2-icon" src="https://i.ibb.co/wZLqvMjk/Titelloses-102.png" alt="">
+  <span>Appearance</span>
+</h2>
+<p>โชริเป็นเด็กสาววัยรุ่นที่สูงเกินกว่าค่าเฉลี่ยของผู้หญิงญี่ปุ่นเล็กน้อย และมีสัดส่วนทรงนาฬิกาทราย เธอไม่ค่อยมีกล้ามเนื้อมากนักเมื่อเทียบกับช่วงเวลาที่ยังเล่นฟุตบอลเป็นกิจวัตร แต่ก็แข็งแรงกว่าเด็กผู้หญิงในวัยเดียวกันคนอื่น </p>
+
+<p> โชริมีผมยาวตรงสีม่วงอมเทาเข้มตัดเป็นทรงฮิเมะคัทกับหน้าม้าตัดตรง โดยช่วงเริ่มเรื่องเธอมีผมยาวถึงกลางหลัง ต่อมาในช่วงการแข่งขัน U-20 ผมของเธอยาวขึ้นถึงช่วงบั้นเอว เธอถูกบรรยายว่าใบหน้าเล็ก โครงเรียวสวยเป็นรูปไข่ และมีแก้มที่อิ่มฟู ดวงตากลมโตเข้ากับสันจมูกที่โด่งชัด การมีใบหน้าที่ให้บรรยากาศบริสุทธิ์และไร้เดียงสาทำให้เธอมักถูกเปรียบเทียบว่าเป็นลูกนกหรือตุ๊กตา</p>
+
+ <p> ขณะอยู่ที่โรงเรียนอาเคโดะ โชริจะใส่ชุดนักเรียนทรงกะลาสีสีชมพูเข้มอมม่วงตุ่นโดยมีปกเสื้อสีขาว กระโปรงของเธอยาวถึงประมาณช่วงเข่า ปลายกระโปรงประดับด้วยระบายสีขาว ชุดกีฬาของโชริในสมัยที่เป็นนักฟุตบอลเยาวชนของสโมสร Tokyo Viridian Bella มีสีเขียวอ่อนประดับด้วยลายทางสีขาว</p>
+
+<p> รสนิยมการแต่งตัวของโชริไม่หวือหวา เธอไม่ชอบซื้อของตามกระแส ไม่ชอบแต่งกายเปิดเผย แต่ชื่นชอบเสื้อผ้าที่มีสีโทนสว่างหรือพาสเทล โดยสิ่งของที่เธอซื้อส่วนมากจะเป็นสิ่งของที่ดูน่ารัก ประดับประดาด้วยโบว์ หรือเป็นสิ่งของที่เกี่ยวกับธีมนก ดอกไม้ หรือพระจันทร์
+</p>
+
+<h2 class="wiki-h2" id="Personality">
+  <img class="wiki-h2-icon" src="https://i.ibb.co/wZLqvMjk/Titelloses-102.png" alt="">
+  <span>Personality</span>
+</h2>
+
+<P> ทาคานาชิ โชริเป็นเด็กสาวที่ภาพลักษณ์สุภาพ อ่อนหวาน ไร้เดียงสา และเข้าหาง่าย เธอเป็นคนที่มีอัธยาศัยไมตรีโดยธรรมชาติ โดยพร้อมจะยื่นมือเข้าไปช่วยเหลือคนอื่นเสมอ จนความใจดีของเธอกลายเป็นสิ่งที่ดึงดูดผู้คนรอบข้างโดยอัตโนมัติ ทว่าภายใต้บุคลิกที่น่ารักสดใส เธอกลับซ่อนความซับซ้อนมากกว่าที่ตาเห็นเอาไว้ ในขณะเดียวกันโชริก็มีบุคลิกที่เงียบนิ่งและเหม่อลอย อีกทั้งยังไม่ชอบพูดถึงเรื่องของตนเอง รวมถึงมีบางเวลาที่ชอบปลีกตัวออกไปอยู่คนเดียวในมุมสงบ ๆ อีกด้วย ซึ่งทำให้เธอเป็นคนที่ยากจะคาดเดาได้ว่ากำลังคิดอะไรอยู่ในขณะนั้น </p>
+
+<p> แม้กิริยาท่าทางและน้ำเสียงของโชริจะดูนุ่มนวลละมุนละไมอยู่เสมอ แต่เธอกลับเป็นคนตรงไปตรงมาชนิดที่ว่าทำให้หลายคนคาดไม่ถึง ด้วยความที่เป็นคนซื่อสัตย์ต่อความรู้สึกของตัวเองเป็นอย่างมาก ทำให้เมื่อตัดสินใจในสิ่งใดแล้ว เธอมักยึดถือตามคำตัดสินนั้นอย่างแน่วแน่และไม่ค่อยเปลี่ยนใจกะทันหัน ในขณะเดียวกันความมุ่งมั่นไม่ยอมแพ้ต่ออะไรง่าย ๆ ก็กลายเป็นเหมือนดาบสองคม เพราะในอีกมุมหนึ่งความแน่วแน่นั้นก็อาจแปรเปลี่ยนเป็นความดื้อรั้นที่ไม่ค่อยรับฟังความเห็นของใคร ต่อให้คำแย้งนั้นจะมีเหตุผลที่เชื่อถือได้ก็ตาม </p>
+
+<p> โดยรวมแล้ว โชริดูเหมือนจะเป็นคนที่ไม่ค่อยเก็บอะไรมาคิดให้รกสมองมากนัก ด้วยความที่เป็นคนมองโลกในแง่ดีแบบสุดโต่ง กล้าหาญ และชอบแสวงหาประสบการณ์ใหม่ ๆ ทำให้เธอมักจะเบื่อหน่ายกับสิ่งที่ซ้ำซากจำเจหรือคาดเดาได้ได้ง่าย อย่างไรก็ตาม ลึกลงไปในจิตใจที่ซับซ้อนโชริกลับขี้คิดมากไม่น้อย และจะรู้สึกเสียใจอย่างมากหากถูกเข้าใจเจตนาผิดหรือหาว่าเสแสร้ง สำหรับการจัดการอารมณ์ด้านลบ เมื่อต้องเผชิญเรื่องเครียด เธอจะพยายามตัดสิ่งเหล่านั้นออกไปให้พ้นตัวให้ไวที่สุด หรือหากมีใครทำให้รู้สึกไม่พอใจ เธอก็มักจะทำเพียงแค่ถอนหายใจแล้วเดินหลบเลี่ยงไปอย่างเงียบ ๆ เท่านั้น </p>
+
+<p> อนึ่ง เมื่อได้อยู่กับคนรัก โชริจะยอมทลายกำแพงบางอย่างลงและเป็นตัวเองมากขึ้น เธอจะมีความกล้าที่จะทำตัวขี้เล่นมากกว่า และกล้าที่จะระบายอารมณ์รวมถึงพูดเกี่ยวกับเรื่องอื่น ๆ มากขึ้น ซึ่งอาจรวมถึงเรื่องที่เธอไม่เคยแสดงออกให้ใครเห็นมาก่อน ด้วยความที่เป็นคนทุ่มเทกับความรักเป็นอย่างมาก เธอจึงมีแนวโน้มที่จะตามใจคนรักจนเสียคนได้ง่าย เช่น ยอมขอโทษก่อนเมื่อใส่อารมณ์ในการทะเลาะแม้ว่าตนเองจะไม่ผิด หรือยอมมองข้ามข้อบกพร่องรวมถึงพฤติกรรมที่ส่งผลเสียต่อความสัมพันธ์อีกด้วย </p>
+
+
+<h2 class="wiki-h2" id="Etymology">
+  <img class="wiki-h2-icon" src="https://i.ibb.co/wZLqvMjk/Titelloses-102.png" alt="">
+  <span>Etymology</span>
+</h2>
+
+<ul class="wiki-etymology-list">
+  <li>
+    ชื่อจริงของเธอ <strong>โชริ</strong> (<ruby>勝利<rt>しょうり</rt></ruby>)มีความหมายว่า "ชัยชนะ" หรือ "ความสำเร็จ"
+    <ul>
+      <li><strong>โช</strong> (<ruby>勝<rt>しょう</rt></ruby>) หมายถึง "ชัยชนะ", "การเอาชนะ" หรือ "ความยอดเยี่ยม"</li>
+      <li><strong>ริ</strong> (<ruby>利<rt>り</rt></ruby>) หมายถึง "ผลประโยชน์", "ความได้เปรียบ" หรือ "ความสำเร็จลุล่วง"</li>
+      <li>เช่นเดียวกับอิซางิ โยอิจิ ในแง่ของการเล่นคำพ้องเสียง(<em>Goroawase</em>)ชื่อของเธอยังสามารถแปลงเป็นตัวเลข <strong>46</strong> (โดย <em>โช</em> แผลงมาจาก <em>ชิ</em> ที่แปลว่าสี่ และ <em>ริ</em> ย่อมาจาก <em>ริคุ/โระคุ</em> ที่แปลว่าหก) ซึ่งสื่อถึงวันเกิดของเธอคือวันที่ 6 เมษายน (4/6)</li>
+      <li>นอกจากนี้ชื่อของเธอยังพ้องเสียงกับคำว่า <strong>โชริ</strong> (<ruby>処理<rt>しょり</rt></ruby>)ที่แปลว่า "การจัดการ" หรือ "การรับมือ”</li>
+    </ul>
+  </li>
+
+  <li>
+    นามสกุลของเธอ <strong>ทาคานาชิ</strong> (<ruby>小鳥遊<rt>たかなし</rt></ruby>)แปลตรงตัวว่า "นกตัวน้อยที่กำลังเล่นสนุก"
+    <ul>
+      <li> <strong>โค</strong> (<ruby>小<rt>こ</rt></ruby>)หมายถึง "เล็ก" หรือ "น้อย"</li>
+      <li><strong>โทริ</strong> (<ruby>鳥<rt>とり</rt></ruby>) หมายถึง "นก"</li>
+      <li><strong>อาโซบิ / ยู</strong> (<ruby>遊<rt>ゆう</rt></ruby>)หมายถึง "การเล่น", "การท่องเที่ยว" หรือ "การเคลื่อนไหวอย่างอิสระ"</li>
+      <li>ในแง่ของการออกเสียง <em>ทาคานาชิ</em> ยังพ้องเสียงกับคำว่า <strong>ทากะ</strong> (<ruby>鷹<rt>たか</rt></ruby> - เหยี่ยว) และ <strong>นาชิ</strong> (<ruby>無<rt>なし</rt></ruby> - ไม่มี/ปราศจาก)ซึ่งเป็นการเล่นคำแบบดั้งเดิมของญี่ปุ่นที่สื่อความหมายว่า ในที่ที่ไม่มีเหยี่ยว เหล่านกตัวน้อยย่อมสามารถโบยบินและเล่นสนุกได้อย่างอิสระและสงบสุข
+</li>
+    </ul>
+  </li>
+
+  <li>
+   ดังนั้น ชื่อของเธอจึงสามารถตีความได้ว่า "ชัยชนะอันแสนสงบสุข" หรือ "ผู้คว้าชัยชนะได้อย่างอิสระโดยปราศจากความหวาดกลัว”
+  </li>
+</ul>
+
+<h2 class="wiki-h2" id="Quotes">
+  <img class="wiki-h2-icon" src="https://i.ibb.co/wZLqvMjk/Titelloses-102.png" alt="">
+  <span>Quotes</span>
+  </h2>
+  
+  <ul>
+  <li>
+  (To Herself) “ตั้งแต่จำความได้ เราก็มีฟุตบอลคอยเป็นเพื่อนมาโดยตลอด”
+  </li>
+<br class="small-gap">
+ <li>
+ (To Kazui) “ถ้าคุณพ่ออยากจะเห็นญี่ปุ่นชนะแชมป์โลกสักครั้ง หนูก็อยากจะช่วยทำให้ความฝันนั้นเป็นจริง”
+  </li>
+<br class="small-gap">
+ <li>
+ (To Herself) “การพยายามเพื่อคนอื่นเนี่ย เหนื่อยกว่าที่คิดไว้เยอะเลยแฮะ”
+ </li>
+<br class="small-gap">
+<li>
+(To <a href="https://bluelock.fandom.com/wiki/Japan_Football_Union">JFU</a>) “หนูจะเลิกเล่นฟุตบอลแล้วค่ะ”
+</li>
+<br class="small-gap">
+<li>
+(To <a href="https://bluelock.fandom.com/wiki/Yoichi_Isagi">Isagi</a>) “จริงสิ เราเองก็ควรแนะนำตัวด้วย ทาคานาชิ โชริค่ะ เพิ่งย้ายมาไม่นานนี้เอง ยินดีที่ได้รู้จักนะคะ!”
+</li>
+<br class="small-gap">
+<li>
+(To Isagi) “เอาแบบนี้ไหมคะ? ปกติเราจะพาหมามาเดินเล่นที่สวนสาธารณะละแวกนี้ทุกวันตอน 6 โมงเย็นน่ะค่ะ ถ้าสะดวก พรุ่งนี้แวะมาเอาเสื้อคืนได้นะ… จะซักให้อย่างดีเลย!”
+</li>
+<br class="small-gap">
+<li>
+(To Isagi) “ไม่ได้นะคะ จะทำร้ายความรู้สึกของเด็กคนนั้นแบบนี้ไม่ได้เด็ดขาด ต่อให้ไม่ได้รู้สึกแบบเดียวกัน ก็ต้องไปตามนัดเพื่อปฏิเสธอย่างซื่อสัตย์ค่ะ”
+</li>
+<br class="small-gap">
+<li>
+(To Isagi) “เธอชอบเราเหรอคะ?”
+</li>
+<br class="small-gap">
+<li>
+(To Isagi) “ไม่ว่าผลลัพธ์จะเป็นยังไงก็ห้ามก้มหน้าไหล่ตกเชียวนะคะ ท่าทางแบบนั้นมันไม่เหมาะกับคนที่จะเป็นที่หนึ่งหรอกนะ”
+</li>
+<br class="small-gap">
+<li>
+(To Isagi) “ขอให้เทพีแห่งชัยชนะยิ้มอวยพรชัยให้เธอ”
+</li>
+  </ul>
+
+<h2 class="wiki-h2" id="Trivia">
+  <img class="wiki-h2-icon" src="https://i.ibb.co/wZLqvMjk/Titelloses-102.png" alt="">
+  <span>Trivia</span>
+  </h2>
+  
+   <ul>
+  <li>ข้อมูลจาก Egoist Bible</li>
+  
+  
+  <div class="wiki-scroll-box">
+  <ul>
+	<li>ราศีของโชริคือราศีเมษ
+	<br class="small-gap">
+	<li>โชริอายุมากที่สุดในบรรดานักเรียนมัธยมปลายปีที่หนึ่ง (เธอเกิดวันที่ 6 เมษายน)</li>
+	<br class="small-gap">
+	<li>บ้านเกิดของโชริคือ<a href="https://th.wikipedia.org/wiki/%E0%B8%A1%E0%B8%B4%E0%B8%A7%E0%B8%99%E0%B8%B4%E0%B8%81">เมืองมิวนิก รัฐบาวาเรีย ประเทศเยอรมนี</a></li>
+	<br class="small-gap">
+	<li>ขนาดเท้าของโชริคือ 22.5 เซนติเมตร</li>
+	<br class="small-gap">
+	<li>ค่าสายตาของเธอสูงกว่า 2.0 แต่ไม่มีใครทราบตัวเลขที่แน่นอน ใครสักคนกล่าวว่าสายตาของเธอแหลมคมราวกับเหยี่ยว</li>
+	<br class="small-gap">
+	<li>โชริสามารถใช้เท้าทั้งสองข้างในระดับที่ดีเท่ากัน กล่าวคือถนัดทั้งสองข้าง</li>
+	<br class="small-gap">
+	<li>นักฟุตบอลคนโปรดของโชริคือทาคานาชิ คาซุอิ บิดาของเธอเองและอิซางิ โยอิจิแฟนหนุ่มของเธอ โชริกล่าวว่าเธอไม่สามารถทำใจเลือกใครสักคนได้</li>
+	<br class="small-gap">
+	<li>โชริเริ่มเล่นฟุตบอลตอนอายุ 4 ปี</li>
+	<br class="small-gap">
+	<li>โชริคิดว่าข้อดีของตัวเองคือการที่ไม่ยอมแพ้ต่ออุปสรรคง่าย ๆ แต่ขณะเดียวกันมันก็เป็นข้อเสีย เพราะเธอเป็นคนหัวดื้อมาก</li>
+	<br class="small-gap">
+	<li>เมนูโปรดคือ ทงคัตสึ และ สตรอว์เบอร์รีไดฟุกุ ส่วนของที่ไม่ชอบคือ ปลาหมึกแห้ง และ ลูกแพร์</li>
+	<br class="small-gap">
+	<li>โชริคิดว่าเครื่องเคียงที่กินกับข้าวแล้วอร่อยที่สุดคือสาหร่ายโนริ</li>
+	<br class="small-gap">
+	<li>งานอดิเรกของโชริถ้าไม่นับการดูฟุตบอลใน Bundesliga (จากประเทศเยอรมนี) จะเปลี่ยนแปลงไปตามความสนใจในช่วงนั้น ๆ</li>
+	<br class="small-gap">
+	<li>ฤดูกาลโปรดของโชริคือฤดูใบไม้ผลิ</li>
+	<br class="small-gap">
+	<li>เพลงโปรดของเธอช่วงนี้คือ <a href="https://youtu.be/i0p1bmr0EmE?si=vc-x0sZlpqBsBPw0"> What is love? </a> จากวง TWICE</li>
+	<br class="small-gap">
+	<li>นอกจากนี้ TWICE ยังเป็นศิลปินวงโปรดของโชริอีกด้วย</li>
+	<br class="small-gap">
+	<li>ภาพยนตร์เรื่องโปรดของเธอคือเรื่อง La La Land และเธอมักจะกลับไปดูมันบ่อย ๆ</li>
+	<br class="small-gap">
+	<li>มังงะเรื่องโปรดของเธอคือ Sailor Moon เพราะเธอชอบตัวละครอย่างหน้ากากทักซิโด้</li>
+	<br class="small-gap">
+	<li>รายการโทรทัศน์ที่เธอชอบคือ Pretty Cure ทุกภาค เพราะเธอเคยมีความฝันว่าโตขึ้นมาเธออยากที่จะเป็นสาวน้อยเวทมนตร์</li>
+	<br class="small-gap">
+	<li>สีโปรดของโชริคือสี Periwinkle <span style="background-color: #8e82fe; color: #8e82fe;">#8e82fe</span></li>
+	<br class="small-gap">
+	<li>สีประจำตัวของโชริคิอ Pink Cherub <span style="background-color: #ffb1c0; color: #ffb1c0;">#ffb1c0</span></li>
+	<br class="small-gap">
+	<li>บุคคลในประวัติศาสตร์ที่โชริชอบคือ <a href="https://th.wikipedia.org/wiki/%E0%B8%9F%E0%B8%A5%E0%B8%AD%E0%B9%80%E0%B8%A3%E0%B8%99%E0%B8%8B%E0%B9%8C_%E0%B9%84%E0%B8%99%E0%B8%95%E0%B8%B4%E0%B8%87%E0%B9%80%E0%B8%81%E0%B8%A5">Florence Nightingale</a></li>
+	<br class="small-gap">
+	<li>สัตว์ที่โชริชอบคือนางฟ้าทะเล เพราะมีคำว่านางฟ้าอยู่ในชื่อ</li>
+	<br class="small-gap">
+	<li>ไม่นับรวมวิชาเฉพาะทางด้านศิลปะการแสดง วิชาที่โชริเก่งที่สุดคือภาษาอังกฤษ ส่วนวิชาที่ไม่ถนัดคือภาษาญี่ปุ่นร่วมสมัย</li>
+	<br class="small-gap">
+	<li>เฟติชของโชริคือมือ</li>
+	<br class="small-gap">
+	<li>สิ่งที่ทำให้เธอดีใจคือการได้ช่วยคนอื่นทำเรื่องต่าง ๆ ได้สำเร็จ ไม่ว่าจะเป็นเรื่องเล็กน้อยหรือเรื่องใหญ่ ส่วนเรื่องที่ทำให้เสียใจคือการโดนกล่าวหาว่าเสแสร้งหรือถูกเข้าใจเจตนาผิด</li>
+	<br class="small-gap">
+	<li>โชริไม่มีสเปคที่ชอบแบบตายตัว แต่คนคนนั้นจะต้องมี “คุณสมบัติขั้นพื้นฐาน” ที่ครบถ้วน ซึ่งก็ไม่มีใครล่วงรู้ได้ว่ามันคืออะไรบ้าง ทว่าด้วยความที่เธอเติบโตมาในครอบครัวที่อบอุ่นและค่อนข้างตามใจ ทำให้มาตรฐานพื้นฐานที่เธอตั้งไว้อาจจะสูงเกินกว่าความเป็นจริงไปมากทีเดียว</li>
+	<br class="small-gap">
+	<li>จำนวนช็อกโกแลตวาเลนไทน์ที่เธอได้รับในปีก่อนอยู่ที่ราว ๆ 500 ชิ้น โดยเกือบทั้งหมดมาจากเหล่าแฟนคลับซึ่งส่วนใหญ่เป็นเด็กผู้หญิงมากกว่าเด็กผู้ชาย ส่วนอีกที่เหลือเป็นเพียงช็อกโกแลตตามมารยาท</li>
+	<br class="small-gap">
+	<li>โชริมักจะนอนประมาณ 8 ชั่วโมงต่อวัน โดยเข้านอนไม่ดึกมาก</li>
+	<br class="small-gap">
+	<li>เวลาอาบน้ำโชริมักจะล้างเท้าก่อนเพื่อปรับอุณหภูมิร่างกาย</li>
+	<br class="small-gap">
+	<li>แอปพลิเคชันที่ใช้บ่อยได้แก่ Line, YouTube และ Spotify</li>
+	<br class="small-gap">
+	<li>โชริอ้างว่าเธอจำไม่ได้แล้วว่าร้องไห้ครั้งล่าสุดนั้นร้องให้กับเรื่องอะไร แต่ความเป็นจริงคือ <span class="wiki-spoiler" tabindex="0">
+เธอร้องไห้เพราะดวลแพ้การดวลลูกโทษกับผู้รักษาประตูประเทศเยอรมนี ในการแข่งขัน U-20 Women's World Cup</span></li>
+	<br class="small-gap">
+	<li>เธอยังได้รับของขวัญจากซานต้าจนถึงปัจจุบัน</li>
+	<br class="small-gap">
+	<li>สิ่งที่โชริขอจากซานต้าล่าสุดคือขอให้คนรอบตัวสุขภาพแข็งแรง</li>
+	<br class="small-gap">
+	<li>หากเป็นวันสุดท้ายของโลก โชริจะแต่งตัวให้สวยที่สุดและใช้เวลาอยู่กับคนที่รัก โดยเธอบอกว่าเธออยากจะลองใส่ชุดเจ้าสาว เพราะคำกล่าวที่ว่าผู้หญิงจะสวยที่สุดในวันแต่งงาน</li>
+	<br class="small-gap">
+	<li>หากได้รับเงินมาเป็นจำนวน 1 ร้อยล้านเยน เธอจะเอาเงินนั้นไปมอบให้คุณพ่อคุณแม่และบริจาคส่วนหนึ่ง</li>
+	<br class="small-gap">
+	<li>เธอใช้เวลาในวันหยุดไปกับการลองทำงานอดิเรกใหม่ ๆ พาซาจิไปเดินเล่น และนั่งจิบชาเหม่อมองท้องฟ้า</li>
+	<br class="small-gap">
+	<li>กิจวัตรประจำวันตอนเช้าของเธอคือนอนจ้องเพดานสักสิบนาทีหลังตื่นนอน ก่อนจะลุกไปล้างหน้าแปรงฟัน เก็บที่นอนให้เป็นระเบียบ ลุกไปทำอาหารเช้า ทักทายคุณพ่อคุณแม่ และครุ่นคิดถึงสิ่งที่จะทำในวันนั้นก่อนจะเริ่มวัน</li>
+	<br class="small-gap">
+	</ul>
+</div>
+</ul>
+
+<ul>
+  <li>แนวคิดและสัญลักษณ์ประจำตัว</li>
+  <div class="wiki-scroll-box">
+  <ul>
+  <li>โชริได้รับการออกแบบขึ้นภายใต้แนวคิดของ <strong>“เทพีแห่งชัยชนะ”</strong> ทำให้ตัวตนของเธอผูกโยงกับสัญลักษณ์แห่งความโชคดีและความสำเร็จอย่างนก ช่อมะกอก <br>(ลอเรล) ใบโคลเวอร์ และเครื่องรางนำโชคต่าง ๆ โดยมีอิโมจิประจำตัวคือรูป นกพิราบคาบช่อลอเรล (🕊️)
+  </li>
+</ul>
+</div>
+</ul>
+
+<ul>
+  <li>ภูมิหลังและครอบครัว</li>
+  <div class="wiki-scroll-box">
+  <ul>
+  <li>โชริมีเชื้อชาติญี่ปุ่นเสี้ยวเยอรมัน โดยมีคุณพ่อ ทาคานาชิ คาซุอิ เป็นลูกครึ่งเยอรมัน ทำให้ภาษาแม่ของเธอคือภาษาเยอรมัน ส่วนภาษาญี่ปุ่นเป็นภาษาที่สอง นอกจากนี้อันที่จริงเธอยังพูดภาษาอังกฤษและภาษาสเปนได้อย่างคล่องแคล่วอีกด้วย</li>
+  <br class="small-gap">
+  <li>เธอใช้เวลาในวัยเด็กกับคุณพ่อมากกว่า จึงรู้สึกสนิทกับคุณพ่อเป็นพิเศษ แม้กระนั้นครอบครัวก็ยังคงอบอุ่นและตามใจเธอมาก ทั้งคุณพ่อและคุณแม่ยังคงมอบของขวัญวันคริสต์มาสให้เธอทุกปี</li>
+  <br class="small-gap">
+  <li>โชริได้รับความงามมาจากคุณแม่ซึ่งเป็นคนดังในวงการบันเทิงญี่ปุ่น ทั้งคู่หน้าตาคล้ายกันมากเสียจนคนมักเข้าใจผิดว่าเป็นพี่สาวน้องสาว ความสวยสะดุดตาบวกกับทักษะกีฬาทำให้โชริมีชื่อเสียงและมีงานโฆษณาเข้ามาตั้งแต่สมัยเรียนชั้นมัธยมต้น</li>
+  <br class="small-gap">
+  <li>เธอเลี้ยงสุนัขพันธุ์เยอรมันเชฟเพิร์ดเพศผู้วัย 1 ปี ชื่อ <strong>“ซาจิ”</strong> (幸, <i>Sachi</i>) ซึ่งเปรียบเสมือนคนในครอบครัว เธอได้รับเจ้าซาจิมาเป็นของขวัญ<span class="wiki-spoiler" tabindex="0">หลังจากการแข่งขัน U-20 Women's World Cup</span></li>
+  </ul>
+  </div>
+</ul>
+
+<ul>
+  <li>เส้นทางสายฟุตบอล</li>
+  <div class="wiki-scroll-box">
+  <ul>
+  <li>โชริเริ่มเล่นฟุตบอลตั้งแต่อายุ 4 ขวบเพราะคุณพ่อ <span class="wiki-spoiler" tabindex="0">เธอเคยอยู่ทีมเยาวชนของ Bastard München ก่อนย้ายมาญี่ปุ่นตอนอายุประมาณ 12 ปี และเข้าสังกัดทีมเยาวชน Tokyo Viridian Bella ภายหลังเธอได้ลงเล่นให้ทีมชาติญี่ปุ่นในการแข่งขัน U-20 Women's World Cup แม้จะแพ้จุดโทษให้ผู้รักษาประตูเยอรมันในรอบรองชนะเลิศ แต่ก็ชนะฝรั่งเศสคว้าอันดับ 3 มาครองได้ จากนั้นจึงประกาศอำลาวงการฟุตบอลอย่างเป็นทางการและกลายเป็นข่าวใหญ่อยู่พักหนึ่ง</span></li>
+  <br class="small-gap">
+  <li>ช่วงที่ยังเป็นนักฟุตบอล โชริได้รับเสียงชื่นชมจากสื่อมวลชนหลายสำนักอย่างล้นหลามในฐานะดาวรุ่งอัจฉริยะ และความหวังสำคัญของวงการฟุตบอลระดับประเทศ</li>
+  <br class="small-gap">
+  <li>โชริมีสไตล์การเล่นฟุตบอลแบบฉบับเยอรมัน แม้จะห่างหายจากการลงสนามไปพักใหญ่ แต่ทักษะของเธอก็ยังคงเฉียบคมถึงขั้นสามารถเดาะบอลได้แม้จะสวมรองเท้าส้นเข็ม และหากเป็นการดวลแบบ 1v1 ในช่วงก่อนเข้าสู่โปรเจกต์บลูล็อก เธอก็สามารถเอาชนะอิซางิ โยอิจิได้อย่างสบาย ๆ</li>
+  <br class="small-gap">
+  <li>สมัยที่ยังเล่นฟุตบอล เธอสวมเสื้อหมายเลข 11 เพราะเชื่อว่าเป็นเลขนางฟ้านำโชค (ซึ่งบังเอิญตรงกับหมายเลขประจำตัวของอิซางิ) ส่วนสโมสรในดวงใจของเธอคือ Bastard München เนื่องจากเธอเคยเป็นนักฟุตบอลเยาวชนของที่นั่นมาก่อน</li>
+  <br class="small-gap">
+  <li>โชริและคุณพ่อเป็นที่รู้จักอย่างกว้างขวางในหมู่ผู้บริหารและพนักงานของสมาพันธ์ฟุตบอลญี่ปุ่น อีกทั้งเธอยังดูเหมือนจะสนิทสนมกับ <a href="https://bluelock.fandom.com/wiki/Anri_Teieri">เทอิเอริ อันริ</a> เป็นการส่วนตัวอีกด้วย อย่างไรก็ตาม หากมีคนจำเธอได้ในฐานะอดีตนักฟุตบอลเยาวชนทีมชาติในที่สาธารณะ เธอมักจะตีเนียนบ่ายเบี่ยงและโน้มน้าวให้อีกฝ่ายเข้าใจผิดว่าเธอเป็นเพียงคนหน้าคล้ายเท่านั้น</li>
+  </ul>
+  </div>
+</ul>
+
+<ul>
+  <li>ความเชื่อมโยงกับตัวละครหลัก</li>
+  <div class="wiki-scroll-box">
+  <ul>
+  <li>ชื่อของ <strong>โยอิจิ</strong> (世一) แปลว่า “ที่หนึ่งในโลก” ในขณะที่ชื่อของ <strong>โชริ</strong> (勝利) แปลว่า “ชัยชนะ” เป็นการตั้งชื่อที่สอดรับกันภายใต้แนวคิดที่ว่า <strong>“เพื่อที่จะเป็นที่หนึ่งในโลก ย่อมต้องคว้าชัยชนะมาให้ได้ก่อน”</strong></li>
+  <br class="small-gap">
+  <li>สเปคของอิซางิคือคนที่ยิ้มสวยและหัวเราะเก่ง ซึ่งตรงกับบุคลิกร่าเริงสดใสของโชริอย่างพอดิบพอดี การที่อิซางิมักจะแพ้ทางรอยยิ้มของเธอยังไปพ้องกับคำอวยพรที่ว่า <strong>“May the goddess of victory smile upon you.”</strong> ราวกับว่ารอยยิ้มของเธอคือสิ่งที่นำพาชัยชนะมาสู่เขา</li>
+  <br class="small-gap">
+  <li>ภาษาดอกไม้และสัญลักษณ์:</li>
+  <ul>
+  <li>ดอกไม้ประจำวันเกิดของโชริคือ ดอกแนสเตอร์เดียม (Nasturtium) ซึ่งมีความหมายว่า “ชัยชนะ”</li>
+  <li>ดอกไม้ประจำวันเกิดของอิซางิคือ ดอกโคลัมไบน์ (Columbine / Aquilegia) ที่แปลว่า “ความมุ่งมั่นไปสู่ชัยชนะ” อีกทั้งรากศัพท์ภาษาละตินของดอกชนิดนี้ยังสื่อถึง นกพิราบ (สัญลักษณ์ประจำตัวของโชริ) และ นกอินทรี (Aquila) ซึ่งเป็นคำพ้องเสียงในชื่อของเธออีกด้วย</li>
+  </ul>
+  <br class="small-gap">
+  <li>ทั้งคู่เกิดห่างกันเพียง 5 วัน โดยอิซางิเกิดวันที่ 1 เมษายน และโชริเกิดวันที่ 6 เมษายน ทำให้ทั้งสองคนมีราศีเดียวกัน</li>
+  <br class="small-gap">
+  <li>ผ้าพันคอสีเขียวลายทางสีขาวที่อิซางิสวมใส่ในตอนเริ่มเรื่อง แท้จริงแล้วคือของขวัญที่โชริถักให้ด้วยมือของเธอเอง</li>
+  </ul>
+  </div>
+</ul>
+
+
+<ul>
+  <li>อุปนิสัยและทัศนคติ</li>
+  <div class="wiki-scroll-box">
+  <ul>
+  <li>รสนิยมทางเพศของโชริคือ Demi-aroace bisexual และมีภาษารักหลักคือ Words of Affirmation (การบอกรักหรือให้กำลังใจผ่านคำพูด)</li>
+  <br class="small-gap">
+  <li>ด้วยความสวยและเสน่ห์เฉพาะตัวทำให้เธอมักถูกคนแปลกหน้าเข้ามาจีบหรือสารภาพรักอยู่บ่อยครั้ง</li>
+  <br class="small-gap">
+  <li>โชริเป็นคนสุภาพ ไม่เคยพูดคำหยาบ และหลีกเลี่ยงการใช้คำพูดรุนแรงทำร้ายจิตใจคนอื่น (เว้นแต่คนคนนั้นจะเข้าขั้นเลวร้ายเกินเยียวยาจริง ๆ)</li>
+  <br class="small-gap">
+  <li>เธอไม่ตัดสินใครจากความประทับใจแรกพบ เพราะมองว่าสิ่งนั้นสามารถเสแสร้งกันได้ เธอจึงเลือกดูการกระทำในระยะยาวมากกว่า</li>
+  <br class="small-gap">
+  <li>โชริเป็นคนดวงดีอย่างเหลือเชื่อ เธอเสี่ยงเซียมซีได้ใบทำนายโชคดีตลอดปีเสมอ และไม่เคยแพ้ในเกมวัดดวงเลยสักครั้ง ด้วยเหตุนี้เธอจึงเบื่อเกมแนวกาชา เพราะสุ่มเพียงไม่กี่ครั้งก็ได้ของหน้าตู้ครบจนหมดความท้าทาย</li>
+  <br class="small-gap">
+  <li>เธอเชื่อในเรื่องภูตผีและสิ่งเหนือธรรมชาติโดยไม่มีความหวาดกลัว หนำซ้ำยังอยากทำความเข้าใจอีกด้วย</li>
+  <br class="small-gap">
+  <li>เวลาขอพร เธอมักจะอธิษฐานขอให้เรื่องที่อยู่นอกเหนือการควบคุมของตัวเองราบรื่น เช่น เรื่องสุขภาพและการแคล้วคลาดจากอุบัติเหตุ</li>
+  </ul>
+  </div>
+</ul>
+
+<ul>
+  <li>ความสามารถพิเศษ กิจกรรม และรสนิยมส่วนตัว</li>
+  <div class="wiki-scroll-box">
+  <ul>
+  <li>โชริเป็นคนเบื่อง่ายจึงมีงานอดิเรกมากมาย แม้จะมีความมุ่งมั่นและทำทุกอย่างได้ดี แต่เพราะมักจะล้มเลิกกลางคันไปเสียก่อน ทักษะเหล่านั้นจึงอยู่ในระดับ “ดี” แต่ไม่ถึงขั้น “ยอดเยี่ยม” ยกเว้นเรื่อง การทำอาหาร ที่เธอทำได้ดีเยี่ยมจนสามารถทำข้าวกล่องไปทานเองและเผื่อแผ่ให้อิซางิได้ทุกวัน</li>
+  <br class="small-gap">
+  <li>นอกจากฟุตบอล เธอยังเล่นเทนนิส ยิงธนู ขี่ม้า รวมถึงกีฬาฤดูหนาวอย่างสกี สโนว์บอร์ด และไอซ์สเก็ตได้เป็นอย่างดี</li>
+  <br class="small-gap">
+  <li>โชริยังมีน้ำเสียงไพเราะราวกับเจ้าหญิงในเทพนิยายที่สามารถดึงดูดให้นกบินมาหาได้ และเมื่อไหร่ที่รู้สึกกังวลใจ เธอจะร้องเพลงกล่อมเด็กของคุณแม่เพื่อปลอบโยนตัวเอง</li>
+  <br class="small-gap">
+  <li>เธอรักและเข้ากับสัตว์ได้ดีมากจนอ้างว่าสื่อสารกับพวกมันได้ โดยเฉพาะ นก ที่เธอถือว่าเป็นเพื่อนสนิท สัตว์ที่เธอชอบที่สุดคือ นางฟ้าทะเล สัตว์ปีก และสุนัข แต่สิ่งมีชีวิตชนิดเดียวที่เธอกลัวและเปิดใจให้ไม่ได้เลยคือ แมว เพราะรู้สึกอึดอัดเวลาถูกพวกมันจ้องมองราวกับเป็นเหยื่อ</li>
+  <br class="small-gap">
+  <li>ไลฟ์สไตล์และความชอบ</li>
+  <ul>
+  <li>โชริชอบกิจกรรมในร่มมากกว่ากลางแจ้ง และมีความฝันอยากเดินทางท่องเที่ยวรอบโลก</li>
+  <li>โชริชอบอ่านนิยายมากกว่ามังงะ โดยเฉพาะนิยายรักวัยรุ่นแนวแจ่มใส เวลาอ่านหนังสือหรือทบทวนเรียนเธอมักจะสวมแว่นตาเพื่อสร้างเงื่อนไขให้สมองรู้ว่าถึงเวลาต้องตั้งสมาธิ</li>
+  <li>ส่วนภาพยนตร์ เธอดูได้ทุกแนวแม้แต่หนังสยองขวัญ แต่จะเลี่ยงเรื่องที่มีฉากการเสียชีวิตของคนบริสุทธิ์หรือสัตว์</li>
+  <li>เธอมีกลิ่นกายหอมคล้ายสตรอว์เบอร์รีเพราะใช้ผลิตภัณฑ์อาบน้ำกลิ่นนี้เป็นประจำ และมักจะสวมเสื้อผ้าที่ช่วยปกปิดรอยแผลเป็นบริเวณหัวเข่าและหน้าแข้งซึ่งเกิดจากความซุกซนในวัยเด็ก (ปัจจุบันเธอยังคงทายาลดรอยแผลเป็นอยู่เสมอ)</li>
+  </ul>
+  </ul>
+  </div>
+</ul>
+
+  
+  
+  
+    </div>
+</body>
+</html>
+
