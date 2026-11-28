@@ -299,63 +299,6 @@
   margin-bottom: 0;
 }
 
-/* รูปภาพเล็กในกล่องเนื้อหา (เพิ่ม cursor: zoom-in ให้รู้ว่ากดขยายได้) */
-.wiki-scroll-img {
-  float: right;
-  width: 140px;
-  margin: 4px 0 10px 16px;
-  border: 1px solid #c5d1d9;
-  cursor: zoom-in;
-  transition: opacity 0.2s;
-}
-
-.wiki-scroll-img:hover {
-  opacity: 0.85;
-}
-
-/* พื้นหลังสีดำโปร่งแสงเวลาเด้งรูปใหญ่ */
-.wiki-lightbox {
-  display: none;              /* ซ่อนไว้ก่อนจนกว่าจะคลิกรูป */
-  position: fixed;
-  z-index: 9999;              /* อยู่บนสุดทับทุกอย่างบนหน้าเว็บ */
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.85);
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.wiki-lightbox.is-open {
-  display: flex;              /* แสดงเมื่อคลิกรูป */
-}
-
-/* รูปภาพขนาดใหญ่ตรงกลางจอ */
-.wiki-lightbox-content {
-  max-width: 90%;
-  max-height: 90vh;
-  border: 2px solid #ffffff;
-  border-radius: 4px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-  object-fit: contain;
-}
-
-/* ปุ่มกากบาท (×) มุมขวาบน */
-.wiki-lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  color: #ffffff;
-  font-size: 38px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  user-select: none;
-}
-
-.wiki-lightbox-close:hover {
-  color: #008487;
-}
-
 .wiki-spoiler {
   filter: blur(5px);               /* ความเบลอเริ่มต้น (ปรับเลข px ได้ตามชอบ) */
   cursor: pointer;
@@ -494,7 +437,7 @@
     </tr>
     <tr>
       <td>Former affiliation</td>
-      <td>Tokyo Viridian Bella  </td>
+      <td><a href="https://bluelock.fandom.com/wiki/Japan_Football_Union">Japan Football Association (JFA)</a></td>
     </tr>
     <tr>
       <td>Former team(s)</td>
